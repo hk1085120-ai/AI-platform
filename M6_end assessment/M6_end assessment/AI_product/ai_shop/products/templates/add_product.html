@@ -1,0 +1,18 @@
+<h2>Add Product</h2>
+
+<!-- Link to Product List -->
+<p>
+    <a href="{% url 'product_list' %}" style="color: blue; text-decoration: underline;">
+        🔗 Go to Product List
+    </a>
+</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {% if ai_preview %}
+        <button type="submit" name="confirm">Confirm & Save</button>
+    {% else %}
+        <button type="submit" name="generate">Generate AI Details</button>
+    {% endif %}
+</form>
